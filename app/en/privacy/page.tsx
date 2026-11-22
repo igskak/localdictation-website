@@ -43,7 +43,7 @@ export default function PrivacyPage() {
     page="privacy"
     eyebrow="Privacy"
     title="Clear limits on your data"
-    updated="17 November 2026"
+    updated="22 November 2026"
     notice={<><b>This policy is written from the code, not from an intention.</b> Every line describes what the app and the service actually do today. If a future version ever sends something new, this says so before that version is published. The German text is at <Link href={legalPaths.de.privacy}>/datenschutz</Link>.</>}
   >
     <h2>1. Controller</h2>
@@ -58,7 +58,8 @@ export default function PrivacyPage() {
     <h2>3. What stays on your Mac</h2>
     <p>Speech recognition runs in the app, against a model on your disk. Audio is held in memory for the length of one utterance and discarded when the next begins or when you close the review. It is never written to disk.</p>
     <p>Your vocabulary, the risk markings, the text processing and the review view are local computation over local text. There is no network code in them.</p>
-    <p>Removing the app leaves no archive of audio or transcripts behind, because none is ever created.</p>
+    <p><strong>File transcripts from Witness 0.6.29.</strong> When you choose an audio or video file, your selected speech model processes it on this Mac. Witness does not copy the recording. To play a passage, the app reads it from your original file.</p>
+    <p>The finished transcript stays under <code>~/Library/Application Support/Witness/Transcripts</code> with timestamps, recognition warnings, selected languages, and the original file name, path and duration. Notes and speaker labels are saved there if you add them. The associated data stays on your Mac until you delete the transcript in Witness. Your original file stays in place. Witness does not transmit the recording, its path, the transcript or data derived from their contents.</p>
 
     <h2>4. What the app transmits — in full</h2>
     <div className="legal-table">
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
           <tr><td>A request for the speech model</td><td>At first launch, when the active model is missing, or after you choose Download and select in Settings or setup</td><td>Hugging Face and its file/CDN redirects</td><td>Fetching a static file. One way — nothing is uploaded</td></tr>
           <tr><td>Your e-mail address and a device identifier</td><td>You press “Send me a key”. For a subscription this also happens automatically in the background, about once a month, when the key is in its last week</td><td>Our activation service at <code>api.witnessmac.com</code></td><td>Issuing a licence key for this Mac, and renewing a subscription key before it expires</td></tr>
           <tr><td>A licence key you already hold</td><td>You press “Remove from this Mac”</td><td>The same service</td><td>Freeing one of the two Macs your licence covers</td></tr>
-          <tr><td>Nine events about setup and the trial, each with an app version, a macOS major and minor version, and a random number made at install</td><td>The app is installed, the speech model starts arriving, arrives or fails, a press finds it still arriving, the microphone is refused, a trial starts, the app asks for an e-mail address, or it puts the prices on screen, unless you switch this off</td><td>The same service</td><td>Counting how many installations reach a first dictation, and how many people reach the wall and get past it</td></tr>
+          <tr><td>Nine events about setup and the trial, each with an app version, a macOS major and minor version, and a random number made at install</td><td>The app is installed, the speech model starts arriving, arrives or fails, a press finds it still arriving, the microphone is refused, a trial starts, the app asks for an e-mail address, or it puts the prices on screen, unless you switch this off</td><td>The same service</td><td>Counting how many installations first use dictation or file transcription successfully and how many people continue after the trial</td></tr>
           <tr><td>An HTTPS request for the update catalogue; the request URL, IP address and User-Agent, which identifies Witness, its version and Sparkle&apos;s version</td><td>Once a day while “Check for updates automatically” in Settings is on (the default), and when you press “Check for updates”</td><td>GitHub, which hosts the release catalogue</td><td>Finding a newer signed version</td></tr>
           <tr><td>An HTTPS request for the signed update file; the requested URL, IP address and User-Agent</td><td>You confirm the offered update</td><td>GitHub, which hosts the release file</td><td>Downloading the version you chose to install</td></tr>
         </tbody>
@@ -82,6 +83,7 @@ export default function PrivacyPage() {
 
     <h2>4a. The nine product events, field by field</h2>
     <p>Witness builds fifteen events about setup and the licensing funnel. <strong>Nine of them are sent</strong>: <code>installed</code>, <code>model_download_started</code>, <code>model_ready</code>, <code>model_failed</code>, <code>dictation_blocked_by_model</code>, <code>microphone_denied</code>, <code>trial_started</code>, <code>activation_requested</code> and <code>paywall_shown</code>. The other six are written to the local system log on your Mac and go nowhere.</p>
+    <p>The optional <code>trial_started</code> event can be triggered by the first successful dictation or the first finished file transcript. It carries no information about the recording or which feature you used.</p>
     <p>Each message is exactly this, and nothing else:</p>
     <pre><code>{'{"app_version":"0.4.0","event":"trial_started","install_id":"<a random UUID>","system_version":"15.0"}'}</code></pre>
     <p>Three events carry one more field, <code>qualifier</code>, whose value comes from a fixed list of words of its own. For <code>paywall_shown</code> it is one of four reasons the prices were shown. For <code>model_ready</code> it is one of four time buckets (<code>underOneMinute</code>, <code>underFiveMinutes</code>, <code>underFifteenMinutes</code>, <code>overFifteenMinutes</code>) and never a number of seconds. For <code>model_failed</code> it is <code>network</code>, <code>storage</code> or <code>other</code>, with no file name, path or system message. There is no sixth field, and an automated test fails if one is added without this page naming it.</p>

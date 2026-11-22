@@ -321,10 +321,13 @@ test("serves the legal pages, and no longer calls any of them a draft", async ()
   // On 21 October the two privacy policies gained the six service events, and the
   // withdrawal instruction stopped claiming a declaration on the paid-entry page.
   const analyticsPages = new Set(["/datenschutz", "/en/privacy", "/widerruf", "/en/cancellation"]);
+  const fileDisclosurePages = new Set(["/agb", "/en/terms", "/datenschutz", "/en/privacy"]);
   for (const [routes, counterparts] of [[legalRoutes, legalRoutesEn], [legalRoutesEn, legalRoutes]]) {
     for (const [index, route] of routes.entries()) {
       const modelReleasePages = new Set(["/agb", "/en/terms", "/datenschutz", "/en/privacy", "/lizenzen", "/en/licences"]);
-      const [date, month, monthDe] = modelReleasePages.has(route)
+      const [date, month, monthDe] = fileDisclosurePages.has(route)
+        ? ["22", "November", "November"]
+        : modelReleasePages.has(route)
         ? ["17", "November", "November"]
         : analyticsPages.has(route)
         ? ["21", "October", "Oktober"]
@@ -434,7 +437,7 @@ test("states the business model the same way in the legal text and on the landin
   const agb = await (await render("/agb")).text();
   // The four things a buyer pays for, in the document that has to bind us to
   // them: the two prices, the two Macs, the trial, and what "lifetime" means.
-  for (const claim of ["€99", "€49", "zwei von ihr genutzte Macs", "ersten drei Tage ab deiner ersten erfolgreichen Diktierung", "Version 1", "Zahlungsdienstleister", "nejsem plátce DPH", "tschechisches Recht"]) {
+  for (const claim of ["€99", "€49", "zwei von ihr genutzte Macs", "ersten drei Tage ab deinem ersten erfolgreichen Diktat oder fertigen Dateitranskript", "Version 1", "Zahlungsdienstleister", "nejsem plátce DPH", "tschechisches Recht"]) {
     assert.ok(agb.includes(claim), `the terms must state ${claim}`);
   }
   // "Lifetime" is a version, not a duration, and the terms must say so rather
@@ -512,7 +515,7 @@ test("the English legal set says the same thing as the German one", async () => 
   // translation: two buyers then have two different contracts and neither
   // knows it. These are the claims a disagreement would be expensive in.
   const terms = await (await render("/en/terms")).text();
-  for (const claim of ["€99", "€49", "up to two Macs they use", "first three days from your first successful dictation", "version 1 today", "payment service provider", "nejsem plátce DPH", "Czech law"]) {
+  for (const claim of ["€99", "€49", "up to two Macs they use", "first three days from your first successful dictation or finished file transcript", "version 1 today", "payment service provider", "nejsem plátce DPH", "Czech law"]) {
     assert.ok(terms.includes(claim), `the English terms must state ${claim}`);
   }
   assert.match(terms, /future major version \(2\.0\) is a new product/);

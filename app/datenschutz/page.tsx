@@ -43,7 +43,7 @@ export default function DatenschutzPage() {
     page="privacy"
     eyebrow="Datenschutz"
     title="Klare Grenzen für deine Daten"
-    updated="17. November 2026"
+    updated="22. November 2026"
     notice={<><b>Diese Erklärung ist aus dem Code geschrieben, nicht aus einer Absicht.</b> Jede Zeile beschreibt, was die App und der Dienst heute tatsächlich tun. Sendet eine künftige Version etwas Neues, steht es hier, bevor diese Version veröffentlicht wird.</>}
   >
     <h2>1. Verantwortlicher</h2>
@@ -58,7 +58,8 @@ export default function DatenschutzPage() {
     <h2>3. Was auf deinem Mac bleibt</h2>
     <p>Die Spracherkennung läuft in der App, gegen ein Modell auf deiner Festplatte. Audio wird für die Dauer einer Äußerung im Arbeitsspeicher gehalten und verworfen, wenn die nächste beginnt oder du die Prüfung schließt. Es wird nicht auf die Festplatte geschrieben.</p>
     <p>Wörterbuch, Risikomarkierungen, Textaufbereitung und die Prüfansicht sind lokale Berechnungen über lokalen Text. In ihnen steckt kein Netzwerkcode.</p>
-    <p>Beim Entfernen der App bleibt kein Audio- oder Transkriptarchiv zurück, weil keines angelegt wird.</p>
+    <p><strong>Transkripte aus Dateien ab Witness 0.6.29.</strong> Wenn du eine Audio- oder Videodatei auswählst, verarbeitet dein gewähltes Sprachmodell sie auf diesem Mac. Witness legt keine Kopie der Aufnahme an. Zum Anhören einer Passage greift die App auf deine Originaldatei zu.</p>
+    <p>Das fertige Transkript bleibt zusammen mit Zeitmarken, Erkennungshinweisen, gewählten Sprachen sowie Name, Pfad und Dauer der Originaldatei unter <code>~/Library/Application Support/Witness/Transcripts</code>. Notizen und Sprecherbezeichnungen werden dort gespeichert, wenn du sie hinzufügst. Die zugehörigen Daten bleiben auf dem Mac, bis du das Transkript in Witness löschst. Die Originaldatei bleibt dabei an ihrem Platz. Witness überträgt weder die Aufnahme noch ihren Pfad, das Transkript oder daraus abgeleitete Inhaltsdaten.</p>
 
     <h2>4. Was die App überträgt — vollständig</h2>
     <div className="legal-table">
@@ -68,7 +69,7 @@ export default function DatenschutzPage() {
           <tr><td>Eine Anfrage nach dem Spracherkennungsmodell</td><td>Beim ersten Start, wenn das aktive Modell fehlt, oder nach „Herunterladen und auswählen“ in Einstellungen oder Einrichtung</td><td>Hugging Face und dessen Datei-/CDN-Weiterleitungen</td><td>Abruf einer statischen Datei. Nur in eine Richtung — es wird nichts hochgeladen</td></tr>
           <tr><td>Deine E-Mail-Adresse und eine Gerätekennung</td><td>Du drückst „Schlüssel anfordern“. Bei einem Abonnement geschieht das außerdem automatisch im Hintergrund, etwa einmal im Monat, wenn der Schlüssel in seiner letzten Woche ist</td><td>Unser Aktivierungsdienst unter <code>api.witnessmac.com</code></td><td>Ausstellen eines Lizenzschlüssels für diesen Mac und Erneuern eines Abonnement-Schlüssels, bevor er abläuft</td></tr>
           <tr><td>Ein Lizenzschlüssel, den du bereits hast</td><td>Du drückst „Von diesem Mac entfernen“</td><td>Derselbe Dienst</td><td>Freigeben eines der zwei Geräte, die deine Lizenz abdeckt</td></tr>
-          <tr><td>Neun Ereignisse über Einrichtung und Test, jeweils mit App-Version, macOS-Haupt- und Nebenversion und einer bei der Installation erzeugten Zufallszahl</td><td>Die App wird installiert, das Sprachmodell beginnt zu laden, ist fertig oder scheitert, ein Tastendruck trifft auf das noch ladende Modell, das Mikrofon wird verweigert, ein Test beginnt, die App fragt nach einer E-Mail-Adresse oder sie zeigt die Preise, sofern du das nicht abschaltest</td><td>Derselbe Dienst</td><td>Zählen, wie viele Installationen eine erste Diktierung erreichen und wie viele Menschen an die Grenze stoßen und darüber hinauskommen</td></tr>
+          <tr><td>Neun Ereignisse über Einrichtung und Test, jeweils mit App-Version, macOS-Haupt- und Nebenversion und einer bei der Installation erzeugten Zufallszahl</td><td>Die App wird installiert, das Sprachmodell beginnt zu laden, ist fertig oder scheitert, ein Tastendruck trifft auf das noch ladende Modell, das Mikrofon wird verweigert, ein Test beginnt, die App fragt nach einer E-Mail-Adresse oder sie zeigt die Preise, sofern du das nicht abschaltest</td><td>Derselbe Dienst</td><td>Zählen, wie viele Installationen die erste erfolgreiche Nutzung erreichen und wie viele Menschen nach dem Test weitermachen</td></tr>
           <tr><td>Eine HTTPS-Anfrage nach dem Update-Katalog; angefragte URL, IP-Adresse und User-Agent mit dem Namen und der Version von Witness und der Sparkle-Version</td><td>Einmal am Tag, solange „Automatisch nach Updates suchen“ in den Einstellungen eingeschaltet ist (Voreinstellung), und wenn du „Auf Updates prüfen“ drückst</td><td>GitHub als Host des Veröffentlichungskatalogs</td><td>Eine neuere signierte Version finden</td></tr>
           <tr><td>Eine HTTPS-Anfrage nach der signierten Update-Datei; angefragte URL, IP-Adresse und User-Agent</td><td>Du bestätigst das angebotene Update</td><td>GitHub als Host der Veröffentlichungsdatei</td><td>Die zur Installation gewählte Version laden</td></tr>
         </tbody>
@@ -82,6 +83,7 @@ export default function DatenschutzPage() {
 
     <h2>4a. Die neun Produktereignisse, Feld für Feld</h2>
     <p>Die App baut fünfzehn Ereignisse über die Einrichtung und den Lizenzverlauf. <strong>Neun davon werden gesendet</strong>: <code>installed</code>, <code>model_download_started</code>, <code>model_ready</code>, <code>model_failed</code>, <code>dictation_blocked_by_model</code>, <code>microphone_denied</code>, <code>trial_started</code>, <code>activation_requested</code> und <code>paywall_shown</code>. Die übrigen sechs werden in das lokale Systemprotokoll auf deinem Mac geschrieben und gehen nirgendwohin.</p>
+    <p>Das optionale Ereignis <code>trial_started</code> kann beim ersten erfolgreichen Diktat oder beim ersten fertigen Dateitranskript ausgelöst werden. Das Ereignis enthält keine Angaben zur Aufnahme oder dazu, welche Funktion du verwendet hast.</p>
     <p>Jede Nachricht besteht aus genau dem hier und aus nichts sonst:</p>
     <pre><code>{'{"app_version":"0.4.0","event":"trial_started","install_id":"<eine zufällige UUID>","system_version":"15.0"}'}</code></pre>
     <p>Drei Ereignisse tragen ein weiteres Feld, <code>qualifier</code>, dessen Wert aus einer eigenen festen Wortliste stammt. Bei <code>paywall_shown</code> ist es einer von vier Gründen, warum die Preise gezeigt wurden. Bei <code>model_ready</code> ist es eine von vier Zeitstufen (<code>underOneMinute</code>, <code>underFiveMinutes</code>, <code>underFifteenMinutes</code>, <code>overFifteenMinutes</code>) und niemals eine Zahl von Sekunden. Bei <code>model_failed</code> ist es <code>network</code>, <code>storage</code> oder <code>other</code>, ohne Dateinamen, Pfad oder Systemmeldung. Ein sechstes Feld gibt es nicht, und ein automatischer Test schlägt fehl, wenn eines hinzukäme, ohne dass diese Seite es benennt.</p>

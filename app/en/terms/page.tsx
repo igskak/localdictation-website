@@ -13,7 +13,7 @@ export default function TermsPage() {
     page="terms"
     eyebrow="Legal"
     title="Terms and Licence"
-    updated="17 November 2026"
+    updated="22 November 2026"
     notice={<><b>This English text applies to purchases made in English.</b> The German text at <Link href={legalPaths.de.terms}>/agb</Link> applies to purchases made in German. They say the same thing; if you find a place where they do not, tell us — you are entitled to rely on the one you read. Neither replaces advice from a lawyer, and the version that applies to you is the one that was current when you bought.</>}
   >
     <h2>1. Who we are, and what these terms cover</h2>
@@ -32,14 +32,14 @@ export default function TermsPage() {
     <p>We do not owe any particular recognition accuracy. It depends on your microphone, the noise around you, the language, the pronunciation and the vocabulary, and it is not a warranted property.</p>
 
     <h2>3. The free trial</h2>
-    <p>The trial is the full product. The <strong>first three days from your first successful dictation</strong> ask for nothing; a free trial key then unlocks <strong>ten more days</strong>.</p>
+    <p>The trial is the full product. The <strong>first three days from your first successful dictation or finished file transcript</strong> ask for nothing; a free trial key then unlocks <strong>ten more days</strong>.</p>
     <ul>
       <li>After those three days you need a free trial key. To issue it, the app sends your e-mail address and a device identifier to our activation service; the details are in the <Link href={en.privacy}>privacy policy</Link>. The key arrives in the app itself and unlocks it; the copy sent to your e-mail is a spare, for a reinstall or another Mac.</li>
       <li>The ten days run from activation, so activating later gives you correspondingly longer.</li>
       <li>No payment details are collected for the trial.</li>
       <li>There is one trial per e-mail address and one per Mac. A second one is refused rather than quietly granted.</li>
       <li>No subscription comes out of the trial. It ends without you cancelling anything.</li>
-      <li>When it ends, new dictations pause. Settings, your vocabulary and licence activation stay reachable, and text you already inserted is untouched.</li>
+      <li>When it ends, new dictations and file transcriptions pause. Settings, your vocabulary, saved transcripts and licence activation stay reachable.</li>
     </ul>
 
     <h2>4. How the contract is made, prices, and payment</h2>
@@ -79,7 +79,7 @@ export default function TermsPage() {
       <li>We announce a price change for the next renewal by e-mail at least six weeks in advance. If you do not agree, end the renewal before the current term is over.</li>
       <li>There is no pro-rata refund for a term already started; the statutory right of withdrawal is unaffected.</li>
     </ul>
-    <p>When it ends, new dictations pause. The app, your settings and your vocabulary stay on your Mac.</p>
+    <p>When it ends, new dictations and file transcriptions pause. Your settings, vocabulary and saved transcripts stay on your Mac.</p>
 
     <h2>9. Updates and system requirements</h2>
     <p>By default Witness asks GitHub once a day whether a newer signed version exists, and offers it to you. You can switch that off in Settings and press “Check for updates” yourself. A version is only downloaded, verified, installed and relaunched after you confirm; the app installs nothing in the background. New versions are also available at witnessmac.com.</p>

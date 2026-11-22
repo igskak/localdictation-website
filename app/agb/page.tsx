@@ -9,7 +9,7 @@ export default function AGBPage() {
     page="terms"
     eyebrow="Rechtliches"
     title="Vertrags- und Lizenzbedingungen"
-    updated="17. November 2026"
+    updated="22. November 2026"
     notice={<><b>Diese Bedingungen beschreiben das Produkt, das tatsächlich verkauft wird.</b> Sie sind vollständig formuliert und nicht als Entwurf gedacht, ersetzen aber keine anwaltliche Prüfung. Maßgeblich ist die Fassung, die beim Abschluss deines Kaufs galt.</>}
   >
     <h2>1. Anbieter und Geltungsbereich</h2>
@@ -28,14 +28,14 @@ export default function AGBPage() {
     <p>Wir schulden keine bestimmte Erkennungsgenauigkeit. Sie hängt von Mikrofon, Umgebungsgeräusch, Sprache, Aussprache und Fachvokabular ab und ist keine zugesicherte Eigenschaft.</p>
 
     <h2>3. Kostenloser Test</h2>
-    <p>Der Test umfasst den vollen Funktionsumfang. Die <strong>ersten drei Tage ab deiner ersten erfolgreichen Diktierung</strong> fragen nach nichts; ein kostenloser Testschlüssel schaltet danach <strong>zehn weitere Tage</strong> frei.</p>
+    <p>Der Test umfasst den vollen Funktionsumfang. Die <strong>ersten drei Tage ab deinem ersten erfolgreichen Diktat oder fertigen Dateitranskript</strong> fragen nach nichts; ein kostenloser Testschlüssel schaltet danach <strong>zehn weitere Tage</strong> frei.</p>
     <ul>
       <li>Nach diesen drei Tagen brauchst du einen kostenlosen Testschlüssel. Dafür übermittelt die App deine E-Mail-Adresse und eine Gerätekennung an unseren Aktivierungsdienst; Einzelheiten stehen in der <Link href="/datenschutz">Datenschutzerklärung</Link>. Der Schlüssel kommt unmittelbar in der App an und schaltet sie frei; die Kopie per E-Mail ist ein Ersatzexemplar für eine Neuinstallation oder einen anderen Mac.</li>
       <li>Die zehn Tage laufen ab der Aktivierung. Wer später aktiviert, hat entsprechend länger.</li>
       <li>Zahlungsdaten werden für den Test nicht erhoben.</li>
       <li>Es gibt einen Test je E-Mail-Adresse und einen je Mac. Ein zweiter Test wird abgelehnt und nicht stillschweigend gewährt.</li>
       <li>Aus dem Test entsteht kein Abonnement. Er endet, ohne dass du etwas kündigen musst.</li>
-      <li>Nach Ablauf pausieren neue Diktierungen. Einstellungen, Wörterbuch und die Lizenzaktivierung bleiben erreichbar; bereits eingesetzte Texte bleiben unberührt.</li>
+      <li>Nach Ablauf pausieren neue Diktate und Dateitranskriptionen. Einstellungen, Wörterbuch, gespeicherte Transkripte und die Lizenzaktivierung bleiben erreichbar.</li>
     </ul>
 
     <h2>4. Vertragsschluss, Preise und Zahlung</h2>
@@ -75,7 +75,7 @@ export default function AGBPage() {
       <li>Eine Preisänderung für die nächste Verlängerung kündigen wir mindestens sechs Wochen vorher per E-Mail an. Bist du nicht einverstanden, beende die Verlängerung bis zum Ende der laufenden Laufzeit.</li>
       <li>Eine anteilige Rückzahlung für eine bereits begonnene Laufzeit gibt es nicht; das gesetzliche Widerrufsrecht bleibt davon unberührt.</li>
     </ul>
-    <p>Nach Ablauf pausieren neue Diktierungen. Die App, deine Einstellungen und dein Wörterbuch bleiben auf deinem Mac.</p>
+    <p>Nach Ablauf pausieren neue Diktate und Dateitranskriptionen. Einstellungen, Wörterbuch und gespeicherte Transkripte bleiben auf deinem Mac.</p>
 
     <h2>9. Updates und Systemvoraussetzungen</h2>
     <p>Witness fragt standardmäßig einmal am Tag bei GitHub an, ob eine neuere signierte Version vorliegt, und bietet sie dir an. In den Einstellungen kannst du das abschalten und mit „Auf Updates prüfen“ selbst suchen. Eine Version wird erst nach deiner Bestätigung geladen, geprüft, installiert und neu gestartet; im Hintergrund installiert die App nichts. Neue Versionen stehen auch auf witnessmac.com zum Download bereit.</p>
