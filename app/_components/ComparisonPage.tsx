@@ -221,9 +221,9 @@ export async function ComparisonPage({ data }: { data: ComparisonPageData }) {
                 scroll the whole comparison. */}
             <div className={styles.heroCta}>
               <Link className={styles.primaryButton} href={chrome.download.href}>
-                {chrome.download.label} <span aria-hidden="true">↓</span>
+                {data.downloadCopy?.label ?? chrome.download.label} <span aria-hidden="true">↓</span>
               </Link>
-              <p className={styles.heroAudience}>{chrome.audience}</p>
+              <p className={styles.heroAudience}>{data.downloadCopy?.note ?? chrome.audience}</p>
             </div>
             <div className={styles.freshness}>
               <span className={styles.statusDot} aria-hidden="true" />
@@ -293,7 +293,7 @@ export async function ComparisonPage({ data }: { data: ComparisonPageData }) {
               <CitedParagraph copy={data.verdict} sources={data.sources} chrome={chrome} />
             </div>
             <Link className={styles.primaryButton} href={chrome.download.href}>
-              {chrome.download.label} <span aria-hidden="true">↓</span>
+              {data.downloadCopy?.label ?? chrome.download.label} <span aria-hidden="true">↓</span>
             </Link>
           </section>
 

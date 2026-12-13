@@ -65,6 +65,8 @@ type PageFields = {
   updatedIso?: string;
   updatedLabel?: string;
   directAnswer: CitedCopy;
+  /** Optional wording only. The free-download URL stays in the locale dictionary. */
+  downloadCopy?: { label: string; note: string };
   table: {
     caption: string;
     headers: [string, string, string];
@@ -642,108 +644,126 @@ const voiceInk: ComparisonPageData = {
   slug: "voiceink-vs-witness",
   path: "/vergleich/voiceink-vs-witness",
   eyebrow: "VoiceInk vs. Witness",
-  title: "VoiceInk oder Witness? Zwei lokale Mac-Apps mit anderem Fokus",
-  metaTitle: "VoiceInk vs. Witness | Vergleich 2026",
+  title: "VoiceInk oder Witness: Wie prüfst du dein Diktat?",
+  metaTitle: "VoiceInk vs. Witness: Mac-Diktat, Preise und Testversionen",
   description:
-    "VoiceInk und Witness sachlich verglichen: Open Source, lokale Modelle, Cloud-Optionen, Sprachauswahl, Verifikation, Lizenzen und Preise.",
+    "VoiceInk ab $25 einmalig oder Witness mit Prüfansicht und Originalton? Vergleiche lokale Modelle, macOS-Versionen und kostenlose Testzeiten auf dem Mac.",
+  updatedIso: "2026-12-13",
+  updatedLabel: "13. Dezember 2026",
+  downloadCopy: {
+    label: "Witness 13 Tage kostenlos testen",
+    note: "Apple Silicon · macOS 14.4 oder neuer. 3 Tage ohne E-Mail, weitere 10 mit kostenlosem Testschlüssel. Keine Kreditkarte, kein automatisches Abo.",
+  },
   directAnswer: {
-    text: "Die kurze Antwort: VoiceInk und Witness verarbeiten beide lokal auf dem Mac, der Unterschied liegt danach. Witness markiert Stellen, auf die du achten solltest, und zeigt das unveränderte Rohtranskript, damit ein falsch erkannter Betrag nicht unbemerkt in ein Dokument läuft. Wenn du täglich in fremde Dokumente diktierst, ist das der Unterschied, der zählt. VoiceInk ist dafür günstiger, ab $25 einmalig, und sein Quellcode ist öffentlich.",
-    sources: ["voiceink-product", "voiceink-github", "voiceink-models", "local-product"],
+    text: "Beide Apps diktieren lokal auf dem Mac. VoiceInk kostet ab $25 einmalig und lässt dich gespeicherte Aufnahmen erneut abspielen. Witness fügt den Text sofort ein und weist dich auf Stellen hin, die du prüfen solltest. Dort kannst du direkt den Originalton anhören und das Rohtranskript vergleichen.",
+    sources: ["voiceink-product", "voiceink-history", "local-product"],
   },
   table: {
     caption: "VoiceInk und Witness auf einen Blick",
     headers: ["Kriterium", "Witness", "VoiceInk"],
     rows: [
-      ["Produktstatus", "Verfügbar", "Verfügbar; Quellcode öffentlich"],
-      ["Verarbeitung", "Inhalte lokal", "Lokale Modelle standardmäßig; optionale Cloud-Textverbesserung"],
-      ["Sprachen", "100 Sprachen zum Ankreuzen; DE, EN, RU, UK gemessen", "Abhängig vom gewählten Sprachmodell"],
-      ["Markierung unsicherer Stellen", "Zeichen in der Menüleiste, Prüfansicht mit Originalton und Rohtranskript", "Nicht öffentlich dokumentiert"],
+      ["Mac", "Apple Silicon, macOS 14.4 oder neuer", "macOS 15 oder neuer; für lokale Modelle empfiehlt VoiceInk Apple Silicon"],
+      ["Diktat", "Nur lokal auf dem Mac", "Lokal oder auf Wunsch über einen Cloud-Anbieter"],
+      ["Sprachen", "Whisper: 100 Sprachen. Parakeet: 25 europäische Sprachen", "Abhängig vom gewählten Sprachmodell"],
+      ["Text prüfen", "Markierte Stelle nachhören und mit dem Rohtranskript vergleichen", "Gespeicherte Aufnahme im Verlauf abspielen oder erneut transkribieren"],
       ["Lizenz", "Kommerzielle App", "GPLv3-Quellcode; kommerzielle vorkompilierte App"],
-      ["Preis", "€99 lebenslang oder €49/Jahr, zwei Macs", "$25 / $39 / $49 einmalig für ein / zwei / drei Macs"],
+      ["Kostenlos testen", "13 Tage ohne Kreditkarte", "7 Tage"],
+      ["Preis", "€99 einmalig oder €49 pro Jahr für zwei persönliche Macs", "$25 / $39 / $49 einmalig für einen / zwei / drei Macs"],
     ],
   },
   sections: [
     {
-      title: "Beide können lokal arbeiten, mit einer wichtigen Option",
+      title: "Den Originalton direkt mit dem Text vergleichen",
       paragraphs: [
         {
-          text: "VoiceInk beschreibt lokale KI-Transkription als Standard. Laut Produktseite bleibt Audio auf dem Gerät. Optional kann eine Cloud Enhancement das bereits transkribierte Textresultat verarbeiten; nach Anbieterangabe wird dabei Text, nicht Audio, übertragen. Die Modelldokumentation nennt außerdem lokale Whisper-, Parakeet-, Apple-Speech-, Ollama- und eigene CLI-Optionen sowie optionale Cloud-Anbieter.",
-          sources: ["voiceink-product", "voiceink-models"],
+          text: "Diktiere zum Beispiel: „Das Review ist am Donnerstag. Das Budget liegt bei 14.000 Euro.“ Der Text steht sofort am Cursor. Wenn Witness eine Stelle markiert, kannst du genau diesen Ausschnitt nachhören, ohne die ganze Aufnahme abzuspielen. So sieht die Prüfung aus. Ein Hinweis ist keine Garantie: Auch unmarkierter Text kann Fehler enthalten.",
+          link: { text: "So sieht die Prüfung aus", href: "/#verifikation" },
+          sources: ["local-product"],
         },
         {
-          text: "Witness setzt eine engere Grenze: Audio, Transkript, Wörterbuch und Ziel-App-Inhalte sollen lokal bleiben und nicht zur Sprach- oder Textverbesserung an einen Cloud-Anbieter gehen. Audio bleibt standardmäßig nur im Arbeitsspeicher. Aktivierung, Lizenzprüfung, Checkout und Updates dürfen getrennte, offengelegte Nicht-Inhaltsdaten übertragen.",
-          sources: ["local-product"],
+          text: "VoiceInk zeigt dir im Verlauf die einzelnen Schritte der Transkription. Du kannst gespeicherte Aufnahmen erneut abspielen oder mit einem anderen Modus neu transkribieren. Eine automatische Markierung einzelner unsicherer Textstellen ist in den verlinkten VoiceInk-Quellen nicht öffentlich dokumentiert.",
+          sources: ["voiceink-history", "voiceink-product", "voiceink-github"],
         },
       ],
     },
     {
-      title: "Open Source und vorkompilierte App",
+      title: "Wann bleibt das Diktat auf dem Mac?",
       paragraphs: [
         {
-          text: "Der VoiceInk-Quellcode ist unter GPLv3 öffentlich. Technisch versierte Nutzer können ihn prüfen, anpassen und selbst bauen. Die offiziellen Bedingungen beschreiben zugleich eine kommerzielle Lizenz für die vorkompilierte Distribution. Die bezahlte App umfasst laut Repository unter anderem automatische Updates und vorrangigen Support. Open Source bedeutet hier also nicht, dass jede fertige Distribution kostenlos sein muss.",
-          sources: ["voiceink-github", "voiceink-terms"],
+          text: "Bei VoiceInk kannst du ein lokales Sprachmodell wie Whisper oder Parakeet nutzen. Wählst du stattdessen ein Cloud-Sprachmodell, geht die Aufnahme an den ausgewählten Anbieter. Die optionale Textverbesserung über einen Cloud-Dienst übermittelt das Transkript und gegebenenfalls den von dir freigegebenen Kontext.",
+          sources: ["voiceink-product", "voiceink-models", "voiceink-terms"],
         },
         {
-          text: "Witness ist ein kommerzielles Produkt, kein Open-Source-Projekt. Der Quellcode ist daher kein Kaufargument. Der Gegenwert soll in einem kuratierten, signierten Mac-Ablauf, klaren lokalen Datenschutzgrenzen, einer selbst gewählten Sprachauswahl, Verifikation und direktem Support liegen. Wer Quellcode-Audit und Selbstbau priorisiert, sollte VoiceInk ernsthaft bevorzugen.",
-          sources: ["local-product"],
+          text: "Witness verarbeitet Diktate ausschließlich auf dem Mac. Während des Diktats und der Prüfung bleibt der Ton im Arbeitsspeicher. Für Aktivierung, Lizenzprüfung und Updates braucht die App eine Verbindung, nicht für die Spracherkennung mit einem installierten Modell.",
+          sources: ["local-product", "witness-terms"],
         },
       ],
     },
     {
-      title: "Modellauswahl oder vorgegebener Sprachraum",
+      title: "Welche Sprachen stehen zur Wahl?",
       paragraphs: [
         {
-          text: "VoiceInk bietet eine breite Modelllandschaft. Welche Sprachen, Geschwindigkeiten und Hardwareanforderungen gelten, hängt deshalb vom ausgewählten Modell ab. Einen pauschalen Genauigkeitsvergleich übernehmen wir nicht: Es gibt keinen gemeinsamen offiziellen Benchmark mit identischer Hardware, Aufnahme und Nachbearbeitung, der VoiceInk und Witness belastbar ordnet.",
+          text: "Witness bietet vier lokale Modelle an. Die beiden Whisper-Modelle unterstützen alle 100 Sprachen von Witness, die beiden Parakeet-Modelle 25 europäische Sprachen. Du wählst aus, welche davon du sprichst. Für Deutsch, Englisch, Russisch und Ukrainisch haben wir den Ablauf von der Erkennung bis zu den Prüfhinweisen gemessen. In anderen Sprachen bleiben nicht kalibrierte Hinweise aus.",
+          sources: ["local-product"],
+        },
+        {
+          text: "Auch bei VoiceInk hängen die verfügbaren Sprachen vom Modell ab. Wenn du etwa zwischen Deutsch und Englisch wechselst, teste denselben Satz auf deinem eigenen Mac mit beiden Apps.",
           sources: ["voiceink-models"],
         },
-        {
-          text: "Bei Witness hängt die Sprachwahl nicht am Modell: Nutzer kreuzen vor dem Diktat an, welche der 100 Sprachen vorkommen. Ziel ist ein vorhersehbarer Raum für mehrsprachige Sätze statt einer Erkennung, die jedes Segment neu entscheidet. Für Deutsch, Englisch, Russisch und Ukrainisch ist zusätzlich der ganze Weg bis zu den Prüfmarkierungen gemessen. Namen, Abkürzungen und Fachvokabular werden pro Sprache lokal ergänzt.",
-          sources: ["local-product"],
-        },
       ],
     },
     {
-      title: "Verifikation ist nicht dasselbe wie Verlauf",
+      title: "Was kosten die Mac-Apps nach dem Test?",
       paragraphs: [
         {
-          text: "Witness markiert Stellen, auf die man achten sollte. Bei einer markierten Stelle kann der Nutzer Originalton und Rohtranskript prüfen. Die Funktion behauptet nicht, jeden Fehler zu finden; sie soll folgenreiche Stellen sichtbar machen, bevor eine Mail oder ein Formular abgeschickt wird.",
-          sources: ["local-product"],
+          text: "VoiceInk kannst du 7 Tage kostenlos testen. Die fertige App kostet einmalig $25 für einen Mac, $39 für zwei oder $49 für drei. Der Quellcode steht unter der GPLv3. Wer die App selbst bauen möchte, findet die Anleitung auf GitHub.",
+          sources: ["voiceink-product", "voiceink-github", "voiceink-terms"],
         },
         {
-          text: "Eine automatische Confidence- oder Risikomarkierung auf Fragmentebene ist in der geprüften öffentlichen VoiceInk-Produkt-, Modell- und Repository-Dokumentation nicht öffentlich dokumentiert. Das ist keine Aussage, dass VoiceInk keine Korrekturmöglichkeiten besitzt. Es bedeutet nur, dass wir genau diese Witness-Funktion nicht als belegten Gleichstand eintragen können.",
-          sources: ["voiceink-product", "voiceink-github", "voiceink-models"],
-        },
-      ],
-    },
-    {
-      title: "System und Preis",
-      paragraphs: [
-        {
-          text: "Beide Produkte setzen Apple Silicon und macOS 14.4 oder neuer voraus. VoiceInk nennt aktuell $25 für einen Mac, $39 für zwei und $49 für drei Macs, jeweils als Einmalkauf, plus eine 14-tägige Erstattungsfrist. Witness plant €99 lebenslang oder €49 jährlich für zwei Macs. VoiceInk ist damit beim reinen Lizenzpreis deutlich günstiger.",
-          sources: ["voiceink-product", "local-product"],
+          text: "Über den Download auf dieser Seite testest du Witness 13 Tage kostenlos. Die ersten 3 Tage brauchst du keine E-Mail-Adresse. Gib danach in der App deine E-Mail-Adresse für einen kostenlosen Schlüssel ein, um 10 weitere Tage freizuschalten. Der Test endet von selbst. Wenn du weitermachen möchtest, zahlst du €49 pro Jahr oder einmalig €99 für die aktuelle Hauptversion. Beide Lizenzen gelten für zwei persönliche Macs.",
+          sources: ["local-product", "witness-terms"],
         },
       ],
     },
   ],
   verdict: {
-    text: "Fazit: VoiceInk ist eine starke, günstigere und bereits verfügbare lokale Option mit offenem Quellcode und großer Modellwahl. Witness sollte nur gewählt werden, wenn die selbst gewählte Sprachauswahl und die vorgesehene Markierung unsicherer Stellen den höheren Preis rechtfertigen.",
+    text: "Wähle VoiceInk, wenn dir ein günstiger Einmalkauf, offener Quellcode oder die Wahl zwischen lokalen und Cloud-Modellen wichtig ist. Teste Witness, wenn du beim Korrekturlesen direkt zu einer markierten Stelle springen und deine eigenen Worte nachhören möchtest.",
     sources: ["voiceink-product", "voiceink-github", "local-product"],
   },
   faqs: [
     {
+      question: "Geht der kostenlose Witness-Test in ein Abo über?",
+      answer: "Nein. Der Download auf dieser Seite ist 13 Tage kostenlos und erfordert keine Kreditkarte. Das separate Einführungsangebot ist kostenpflichtig: €4,99 für die ersten 14 Tage ab Kauf, danach automatisch €49 pro Jahr, wenn du nicht bis zum Ende des 14. Tages kündigst.",
+    },
+    {
+      question: "Laufen VoiceInk und Witness auf einem Intel-Mac?",
+      answer: "Witness benötigt Apple Silicon und mindestens macOS 14.4. VoiceInk läuft ab macOS 15 auch auf Intel-Macs, empfiehlt dort aber die Transkription über einen Cloud-Anbieter.",
+    },
+    {
       question: "Ist VoiceInk Open Source?",
-      answer: "Ja. Der Quellcode steht unter GPLv3; daneben verkauft der Anbieter eine kommerzielle vorkompilierte App mit zusätzlichen Distributionsleistungen.",
+      answer: "Ja. Der Quellcode steht unter der GPLv3. Die fertig gebaute Mac-App verkauft VoiceInk mit einer kommerziellen Lizenz.",
     },
     {
-      question: "Sendet VoiceInk Audio in die Cloud?",
-      answer: "Nach offizieller Angabe bleibt Audio bei lokaler Transkription auf dem Gerät. Die optionale Cloud Enhancement überträgt den transkribierten Text, nicht das Audio.",
-    },
-    {
-      question: "Ist Witness besser als VoiceInk?",
-      answer: "Nicht allgemein. VoiceInk gewinnt bei Preis, Verfügbarkeit, Quelloffenheit und Modellwahl; Witness fokussiert die selbst angekreuzte Sprachauswahl und die Markierung unsicherer Stellen.",
+      question: "Kann ich mit beiden Apps offline diktieren?",
+      answer: "Ja, wenn die lokalen Modelle installiert sind. Bei VoiceInk wählst du dafür ein lokales Sprachmodell und schaltest die Textverbesserung aus oder nutzt sie ebenfalls lokal.",
     },
   ],
-  sources: [localSource, ...voiceInkSources],
+  sources: [
+    localSource,
+    ...voiceInkSources,
+    {
+      id: "voiceink-history",
+      title: "Transcription History",
+      publisher: "VoiceInk",
+      url: "https://tryvoiceink.com/docs/transcription-history",
+    },
+    {
+      id: "witness-terms",
+      title: "Kostenloser Test, Lizenzen und Einführungsangebot (Abschnitte 3, 4 und 8)",
+      publisher: "Witness",
+      url: "/agb",
+    },
+  ],
 };
 
 const macwhisper: ComparisonPageData = {
