@@ -901,6 +901,28 @@ test("renders the source-dated comparison hub and every required AEO route", asy
   }
 });
 
+test("VoiceInk compares current models and offers the free Witness download, never paid entry", async () => {
+  const path = "/vergleich/voiceink-vs-witness";
+  const html = await (await render(path)).text();
+  const content = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  const free = [...content.matchAll(/<a [^>]*href="\/danke\?download=auto"[^>]*>Witness 13 Tage kostenlos testen/g)];
+  assert.equal(free.length, 2, "hero and verdict must offer the same free route");
+  assert.doesNotMatch(content, /href="\/(?:start|buy)|Witness plant|Sprachwahl nicht am Modell/);
+  for (const phrase of [
+    "3 Tage ohne E-Mail", "weitere 10 mit kostenlosem Testschlüssel", "Keine Kreditkarte",
+    "€4,99 für die ersten 14 Tage ab Kauf, danach automatisch €49 pro Jahr",
+    "Whisper: 100 Sprachen", "Parakeet: 25 europäische Sprachen", "macOS 15", "7 Tage",
+    "https://tryvoiceink.com/docs/transcription-history", 'href="/#verifikation"',
+  ]) assert.ok(content.includes(phrase), phrase);
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].flatMap((match) => JSON.parse(match[1]));
+  const article = schema.find((entry) => entry["@type"] === "Article");
+  const faq = schema.find((entry) => entry["@type"] === "FAQPage");
+  assert.equal(article.dateModified, "2026-12-13");
+  assert.ok(faq.mainEntity.every(({ acceptedAnswer }) => content.includes(acceptedAnswer.text)));
+  const sitemap = await (await render("/sitemap.xml")).text();
+  assert.ok(sitemap.includes(path + "</loc><lastmod>" + article.dateModified + "</lastmod>"));
+});
+
 test("sells the Sprecho alternative in the snippet, not only on the page", async () => {
   // Since 14.10 the page ranks 3rd for "sprecho alternative" with no clicks
   // (witness-seo/reports/2026-10-12.md), so title and description carry the
