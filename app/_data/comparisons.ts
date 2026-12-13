@@ -766,128 +766,148 @@ const voiceInk: ComparisonPageData = {
   ],
 };
 
+// Rewritten 13.12.2026: since 0.6.29 Witness transcribes audio and video files
+// and since 0.6.27 has a Notetaker, so the old thesis ("Witness does none of
+// this") was false about our own product. Rule 5 of the backlog still holds:
+// MacWhisper has a free version, so this page is corrected, not grown, and
+// argues the check and the missing cloud switch, never the price.
 const macwhisper: ComparisonPageData = {
   slug: "macwhisper-alternative",
   path: "/vergleich/macwhisper-alternative",
   eyebrow: "MacWhisper-Alternative",
-  title: "MacWhisper-Alternative? Es kommt darauf an, ob du Dateien transkribierst oder diktierst",
-  metaTitle: "MacWhisper Alternative für den Mac | Vergleich 2026",
+  title: "MacWhisper-Alternative: Dateien und Diktat lokal, mit Hinweis auf Stellen zum Nachprüfen",
+  metaTitle: "MacWhisper-Alternative: Dateien und Diktat lokal prüfen",
   description:
-    "MacWhisper und Witness sachlich verglichen: Dateitranskription gegen Diktat, lokale Modelle, optionale Cloud-Anbieter, Grammatikverbesserung, Sprachen, Geräte und Preise.",
-  updatedIso: "2026-10-01",
-  updatedLabel: "1. Oktober 2026",
+    "Witness transkribiert Audio- und Videodateien und diktiert in jede App, nur auf dem Mac. Stellen zum Nachprüfen hörst du direkt im Originalton nach.",
+  updatedIso: "2026-12-13",
+  updatedLabel: "13. Dezember 2026",
   directAnswer: {
-    text: "Die kurze Antwort: MacWhisper und Witness lösen zwei verschiedene Aufgaben. MacWhisper ist in erster Linie eine Transkriptionsumgebung für Dateien, Meetings und Untertitel und bietet zusätzlich systemweites Diktat; es ist verfügbar, kostet €64 einmalig neben einer kostenlosen Version und erlaubt als persönliche Lizenz als Richtwert drei Geräte. Witness macht ausschließlich Diktat in andere Apps, und zwar mit einer Kontrolle dahinter: Der Text steht sofort am Cursor, und Stellen, auf die du achten solltest, werden markiert. Wenn du den ganzen Tag in fremde Apps diktierst, ist das der Unterschied, der zählt. Für fertige Aufnahmen bleibt MacWhisper das breitere Werkzeug.",
-    sources: ["macwhisper-product", "macwhisper-licensing", "local-product"],
+    text: "Die kurze Antwort: Witness kann inzwischen beides, wofür viele MacWhisper nutzen. Seit Version 0.6.29 transkribiert es Audio- und Videodateien, und es diktiert in jede App. Beides läuft nur auf dem Mac, ohne Schalter für Cloud-Anbieter. Der Unterschied liegt danach: Witness markiert Stellen, die einen zweiten Blick verdienen, im Diktat wie im gespeicherten Transkript, und spielt dir genau diesen Ausschnitt im Originalton vor. MacWhisper bietet mehr Werkzeuge für große Mengen, etwa Stapelverarbeitung, YouTube-Links und Übersetzung, und kostet als Pro-Version €64 einmalig neben einer kostenlosen Version.",
+    sources: ["local-product", "witness-files", "macwhisper-product"],
   },
   table: {
     caption: "MacWhisper und Witness auf einen Blick",
     headers: ["Kriterium", "Witness", "MacWhisper"],
     rows: [
-      ["Schwerpunkt", "Diktat in andere Apps", "Transkription von Dateien, Meetings und Untertiteln; zusätzlich systemweites Diktat"],
-      ["Produktstatus", "Verfügbar", "Verfügbar"],
-      ["Verarbeitung", "Inhalte lokal; keine Cloud-Option vorgesehen", "Lokale Modelle; optional Cloud-Anbieter wie OpenAI, Anthropic, xAI und Google Gemini"],
-      ["Sprachen", "100 Sprachen zum Ankreuzen; DE, EN, RU, UK gemessen", "100 Sprachen laut Anbieter"],
-      ["Nachbearbeitung", "Bereinigung umkehrbar; Rohtranskript mit einem Klick", "Automatische Grammatikverbesserung; Diktat mit KI-Prompts"],
-      ["Markierung unsicherer Stellen", "Zeichen in der Menüleiste, Prüfansicht mit Originalton und Rohtranskript", "Nicht öffentlich dokumentiert"],
-      ["Geräte", "Zwei Macs", "Persönliche Lizenz, Richtwert drei Geräte"],
-      ["Preis", "€99 lebenslang oder €49/Jahr", "Kostenlose Version; Pro €64 einmalig, lebenslange Updates"],
+      ["Schwerpunkt", "Diktat an den Cursor und Transkription von Audio- und Videodateien", "Transkription von Dateien, Meetings, Podcasts und YouTube; dazu systemweites Diktat"],
+      ["Verarbeitung", "Nur lokal auf dem Mac; keine Cloud-Option für Inhalte", "Lokale Modelle; optional eigene API-Schlüssel für OpenAI, Anthropic, Google und weitere Anbieter"],
+      ["Stellen zum Nachprüfen", "Markiert im Diktat und im gespeicherten Transkript; Ausschnitt im Originalton nachhören", "Nicht öffentlich dokumentiert"],
+      ["Export", "Text, Markdown, Word, SRT-Untertitel", "Text, Markdown, PDF, HTML, Word, SRT und VTT"],
+      ["Meetings", "Notetaker (Beta): lokales Transkript mit Sprecherzuordnung, erst nach deinem Start", "Automatische Aufnahme in Zoom, Teams, Webex und weiteren Apps; Sprechererkennung"],
+      ["Sprachen", "Whisper: 100 Sprachen. Parakeet: 25 europäische Sprachen", "100 Sprachen laut Anbieter"],
+      ["Geräte", "Zwei persönliche Macs, Apple Silicon, macOS 14.4 oder neuer", "Persönliche Lizenz, Richtwert drei Geräte"],
+      ["Preis", "€99 einmalig oder €49 pro Jahr; 13 Tage kostenlos testen", "Kostenlose Version; Pro €64 einmalig mit lebenslangen Updates"],
     ],
   },
   sections: [
     {
-      title: "Zwei Werkzeuge, ein gemeinsames Wort",
+      title: "Seit 0.6.29 transkribiert Witness auch Dateien",
       paragraphs: [
         {
-          text: "MacWhisper beschreibt als Kern das Transkribieren fertiger Aufnahmen: Dateien per Drag-and-drop, Interviews, Sprachmemos, Vorlesungen und Untertitel, dazu Mitschnitte von Zoom-, Teams-, Webex-, Skype- und Discord-Gesprächen, YouTube- und Podcast-Transkription, Stapelverarbeitung, Sprechererkennung, Entfernen von Füllwörtern, Zusammenfassungen und Export nach .srt, .vtt, .txt, .md, .pdf, .html und .docx. Systemweites Diktat steht daneben als weitere Funktion.",
-          sources: ["macwhisper-product"],
+          text: "Du wählst in Witness eine Audio- oder Videodatei aus oder ziehst sie ins Fenster. Das Sprachmodell, das du auch zum Diktieren nutzt, verarbeitet sie auf deinem Mac. Das fertige Transkript liegt unter den gespeicherten Transkripten, und du exportierst es als Text, Markdown, Word-Dokument oder SRT-Untertitel. Witness legt dabei keine Kopie der Aufnahme an: Zum Nachhören liest die App deine Originaldatei.",
+          sources: ["witness-files", "witness-privacy"],
         },
         {
-          text: "Witness kann nichts davon und soll es auch nicht können. Es gibt keine Dateitranskription, keine Untertitel, keine Sprechererkennung und keinen Meeting-Mitschnitt. Das Produkt macht eine einzige Sache: Hotkey drücken, sprechen, Text erscheint an der Cursorposition in der App, in der du gerade bist. Diese Beschränkung ist der Grund, warum sich die Markierung unsicherer Stellen auf einen einzigen Moment konzentrieren kann: Es gibt genau einen Moment, in dem der Text entsteht, und an dem setzt die Kontrolle an.",
-          sources: ["local-product"],
+          text: "MacWhisper ist hier breiter aufgestellt: Stapelverarbeitung, überwachte Ordner, YouTube- und Podcast-Transkription, Übersetzung, VTT und PDF als zusätzliche Exportformate sowie Weitergabe an Notion, Zapier oder per Webhook. Wenn du jede Woche Dutzende Aufnahmen automatisch durchschleust, ist das ein echtes Argument für MacWhisper.",
+          sources: ["macwhisper-product"],
         },
       ],
     },
     {
-      title: "Automatische Grammatikverbesserung: hier biegen die beiden auseinander",
+      title: "Der Unterschied liegt nach der Transkription",
       paragraphs: [
         {
-          text: "MacWhisper nennt für das Diktat unter anderem automatische Grammatikverbesserung und das Diktieren mit KI-Prompts. Für viele Texte ist genau das erwünscht: gesprochene Sätze werden geglättet, bevor sie im Dokument landen.",
-          sources: ["macwhisper-product"],
+          text: "Ein Transkript ist nur so viel wert wie dein Vertrauen in die eine Stelle, die du zitieren willst. Witness markiert Stellen, die einen zweiten Blick verdienen. Im Diktat steht der Text sofort am Cursor, und ein Zeichen in der Menüleiste führt dich zur markierten Stelle. Im gespeicherten Transkript einer Datei springst du direkt dorthin und hörst genau diesen Ausschnitt im Originalton, statt die ganze Aufnahme abzuspielen. Ein Hinweis ist keine Garantie: Auch unmarkierter Text kann Fehler enthalten.",
+          sources: ["local-product", "witness-files"],
         },
         {
-          text: "Witness setzt an dieser Stelle bewusst anders an. Die Bereinigung bleibt konservativ und umkehrbar: Ein Hotkey zeigt das Rohtranskript, damit nachträglich sichtbar bleibt, was das Programm verändert hat. Zusätzlich markiert Witness Stellen, auf die du achten solltest; Originalton und Rohtext stehen dort zur Kontrolle bereit. Der Gedanke dahinter: Je glatter ein Text formuliert ist, desto schwerer fällt auf, dass eine Summe oder ein Name unterwegs ein anderer geworden ist.",
-          sources: ["local-product"],
-        },
-        {
-          text: "Eine automatische Confidence- oder Risikomarkierung auf Fragmentebene ist in der geprüften öffentlichen MacWhisper-Produkt- und Support-Dokumentation nicht öffentlich dokumentiert. Das ist keine Aussage darüber, wie gut MacWhisper erkennt, und kein Genauigkeitsvergleich. Es bedeutet nur, dass wir diese eine Funktion nicht als belegten Gleichstand eintragen können.",
+          text: "MacWhisper setzt auf Glätten: Füllwörter werden automatisch entfernt, das Diktat bekommt Grammatikverbesserung und KI-Prompts. Eine Markierung unsicherer Stellen ist in der Produkt- und Support-Dokumentation nicht öffentlich dokumentiert. Das ist keine Aussage darüber, wie gut MacWhisper erkennt, und kein Genauigkeitsvergleich. Für dich heißt es: Je glatter ein Text klingt, desto weniger fällt beim Lesen auf, wo die Erkennung unsicher war.",
           sources: ["macwhisper-product", "macwhisper-docs"],
         },
       ],
     },
     {
-      title: "Lokal ist bei beiden der Standard, der Unterschied liegt in den Optionen",
+      title: "Lokal ohne Schalter",
       paragraphs: [
         {
-          text: "MacWhisper transkribiert nach eigener Angabe mit lokalen Modellen und wirbt damit, dass sensible Inhalte lokal verarbeitet werden, ohne den Mac zu verlassen. Daneben lassen sich Cloud-Anbieter wie OpenAI, Anthropic, xAI und Google Gemini einbinden. Ob im konkreten Betrieb Inhalte das Gerät verlassen, hängt damit an der Konfiguration und nicht am Produkt an sich.",
+          text: "MacWhisper transkribiert Dateien mit lokalen Modellen. Daneben verbindest du eigene API-Schlüssel für OpenAI, Anthropic, Google, xAI und weitere Anbieter. Ob Inhalte den Mac verlassen, hängt damit an deiner Konfiguration, und im Team an der Konfiguration jedes einzelnen Macs.",
           sources: ["macwhisper-product"],
         },
         {
-          text: "Witness sieht diesen Schalter gar nicht erst vor: Audio, Transkript, Wörterbuch und Inhalte der Ziel-App sollen lokal bleiben, Audio standardmäßig nur im Arbeitsspeicher. Getrennt davon dürfen Aktivierung, Lizenzprüfung, Checkout und Updates offengelegte Nicht-Inhaltsdaten übertragen. Das ist weniger flexibel, dafür gibt es weniger zu prüfen und weniger falsch einzustellen.",
-          sources: ["local-product"],
+          text: "Witness hat diesen Schalter nicht. Audio, Transkripte, Wörterbuch und Inhalte anderer Apps werden nie übertragen. Eine Verbindung braucht die App nur für Aktivierung, Lizenzprüfung, Updates und den Download eines Sprachmodells, nicht für die Erkennung selbst. Weniger flexibel, dafür gibt es nichts falsch einzustellen.",
+          sources: ["local-product", "witness-privacy"],
         },
       ],
     },
     {
-      title: "Hundert Sprachen, und vier davon gemessen",
+      title: "Meetings: Notetaker als Beta",
       paragraphs: [
         {
-          text: "MacWhisper nennt Unterstützung für 100 Sprachen. Eine gemessene Aufbereitung oder Prüfung pro Sprache ist dabei nicht öffentlich dokumentiert.",
-          sources: ["macwhisper-product"],
-        },
-        {
-          text: "Witness kennt dieselben 100 Sprachen und lässt dich vor dem Diktat ankreuzen, welche davon vorkommen. Vier sind end-to-end gemessen: Deutsch, Englisch, Russisch und Ukrainisch bekommen Erkennung, Textaufbereitung und jede Prüfmarkierung; bei den übrigen bleiben sprachabhängig kalibrierte Markierungen aus, statt zu raten. Dazu kommt ein lokales Wörterbuch für Namen und Fachbegriffe, das jedes Mal dieselbe Schreibweise einsetzt. Einen Genauigkeitsvergleich behaupten wir dabei nicht: Es gibt keinen gemeinsamen offiziellen Benchmark mit identischer Hardware, Aufnahme und Nachbearbeitung, der beide Apps belastbar ordnet.",
-          sources: ["local-product"],
+          text: "MacWhisper erkennt Meetings in Zoom, Teams, Webex und weiteren Apps und nimmt sie automatisch auf. Witness nimmt erst auf, wenn du den Notetaker startest: Dein Mikrofon und die gewählte Besprechungs-App liefern den Ton für ein lokales Transkript mit Sprecherzuordnung. Der Notetaker ist eine Beta, die Zuordnung der Sprecher kann noch danebenliegen. Prüfe sie im gespeicherten Transkript, bevor du dich darauf verlässt.",
+          sources: ["macwhisper-product", "witness-notetaker"],
         },
       ],
     },
     {
-      title: "Preis, Geräte und Hardware",
+      title: "Preis und Test",
       paragraphs: [
         {
-          text: "MacWhisper nennt eine dauerhaft kostenlose Version und MacWhisper Pro für €64 als Einmalkauf inklusive lebenslanger Updates. Die persönliche Lizenz ist laut Support für die eigenen Geräte gedacht, mit einem Richtwert von drei. Witness kostet €99 lebenslang oder €49 jährlich für zwei Macs, beim Einmalkauf also €35 mehr. Dafür bekommst du die eine Funktion, um die es auf dieser Seite geht: Stellen, auf die du achten solltest, werden markiert, statt geglättet in den Text zu laufen. Ein einziger falsch eingefügter Betrag in einem Angebot kostet mehr als diese Differenz. 13 Tage lassen sich kostenlos testen, ohne Konto.",
-          sources: ["macwhisper-product", "macwhisper-licensing", "local-product"],
-        },
-        {
-          text: "Ein praktischer Hinweis aus der MacWhisper-Dokumentation, der beide Produkte betrifft: Für die Modelle Medium und Large sollte der Mac mehr als 8 GB RAM haben, und auf älteren Intel-Macs kann die Leistung schlecht ausfallen. Lokale Spracherkennung ist rechenintensiv, unabhängig davon, welche App sie ausführt. Witness setzt Apple Silicon voraus.",
-          sources: ["macwhisper-docs", "local-product"],
+          text: "MacWhisper gibt es als kostenlose Version und als Pro für €64 einmalig mit lebenslangen Updates; die persönliche Lizenz hat laut Support einen Richtwert von drei Geräten. Witness kostet €99 einmalig für die aktuelle Hauptversion oder €49 pro Jahr, jeweils für zwei persönliche Macs. Teste es 13 Tage kostenlos mit deinen eigenen Aufnahmen: 3 Tage ohne E-Mail, weitere 10 mit einem kostenlosen Schlüssel, ohne Kreditkarte und ohne automatisches Abo.",
+          sources: ["macwhisper-product", "macwhisper-licensing", "witness-terms"],
         },
       ],
     },
   ],
   verdict: {
-    text: "Unsere Empfehlung: MacWhisper bleibt das Werkzeug für fertige Aufnahmen, also Dateien, Meetings und Untertitel. Wenn dein Tag dagegen aus Diktat in fremde Apps besteht, du dabei Deutsch und Englisch mischst und willst, dass Stellen mit Prüfbedarf markiert statt geglättet werden, ist Witness die passende Wahl.",
-    sources: ["macwhisper-product", "local-product"],
+    text: "Unsere Empfehlung: Wenn du Aufnahmen und Diktate weiterverwendest und dich auf einzelne Stellen verlassen musst, nimm Witness. Es transkribiert Dateien und Diktat nur auf dem Mac und zeigt dir, wo sich ein zweiter Blick lohnt, mit dem Originalton direkt daneben. MacWhisper passt besser, wenn du große Mengen automatisch verarbeitest, YouTube-Links transkribierst oder Übersetzungen brauchst.",
+    sources: ["local-product", "witness-files", "macwhisper-product"],
   },
   faqs: [
+    {
+      question: "Kann Witness Audio- und Videodateien transkribieren?",
+      answer: "Ja, seit Version 0.6.29. Du wählst eine Datei aus oder ziehst sie ins Fenster, die Transkription läuft lokal mit deinem gewählten Sprachmodell. Exportieren kannst du als Text, Markdown, Word oder SRT-Untertitel.",
+    },
     {
       question: "Ist MacWhisper kostenlos?",
       answer: "Es gibt eine dauerhaft kostenlose Version. MacWhisper Pro kostet laut Produktseite €64 als Einmalkauf und schließt lebenslange Updates ein.",
     },
     {
       question: "Transkribiert MacWhisper lokal oder in der Cloud?",
-      answer: "Nach Anbieterangabe wird mit lokalen Modellen auf dem Mac transkribiert. Zusätzlich lassen sich Cloud-Anbieter wie OpenAI, Anthropic, xAI und Google Gemini einbinden; dann gilt ein anderer Datenweg.",
+      answer: "Dateien werden nach Anbieterangabe mit lokalen Modellen transkribiert. Zusätzlich lassen sich über eigene API-Schlüssel Cloud-Anbieter wie OpenAI, Anthropic und Google einbinden; dann gilt ein anderer Datenweg.",
     },
     {
-      question: "Auf wie vielen Macs darf ich MacWhisper nutzen?",
-      answer: "Die persönliche Lizenz ist laut Support für die eigenen Geräte gedacht, mit einem Richtwert von drei. Witness plant zwei Macs pro Lizenz.",
-    },
-    {
-      question: "Ist Witness ein vollwertiger MacWhisper-Ersatz?",
-      answer: "Nein. Witness transkribiert keine Dateien, erstellt keine Untertitel, erkennt keine Sprecher und zeichnet keine Meetings auf. Es ersetzt MacWhisper nur für den Teil, der Diktat in andere Apps heißt.",
+      question: "Ersetzt Witness MacWhisper vollständig?",
+      answer: "Für Diktat und das Transkribieren einzelner Dateien ja, dazu mit Hinweisen auf Stellen zum Nachprüfen. Stapelverarbeitung, überwachte Ordner, YouTube-Links, Übersetzung und automatische Meeting-Erkennung bietet Witness nicht.",
     },
   ],
-  sources: [localSource, ...macwhisperSources],
+  sources: [
+    localSource,
+    ...macwhisperSources,
+    {
+      id: "witness-files",
+      title: "Witness 0.6.29: Transkription von Audio- und Videodateien (Release Notes)",
+      publisher: "Witness / GitHub",
+      url: "https://github.com/igskak/localdictation/releases/tag/v0.6.29",
+    },
+    {
+      id: "witness-notetaker",
+      title: "Witness 0.6.31: Notetaker Beta (Release Notes)",
+      publisher: "Witness / GitHub",
+      url: "https://github.com/igskak/localdictation/releases/tag/v0.6.31",
+    },
+    {
+      id: "witness-privacy",
+      title: "Datenschutzerklärung, Transkripte aus Dateien",
+      publisher: "Witness",
+      url: "/datenschutz",
+    },
+    {
+      id: "witness-terms",
+      title: "Kostenloser Test, Lizenzen und Einführungsangebot (Abschnitte 3, 4 und 8)",
+      publisher: "Witness",
+      url: "/agb",
+    },
+  ],
 };
 
 const secrecySources: ComparisonSource[] = [

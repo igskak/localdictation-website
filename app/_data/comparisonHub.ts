@@ -270,7 +270,7 @@ export const hubVerdict: CitedCopy = {
 };
 
 export const hubNotFor: CitedCopy = {
-  text: "Nicht das Richtige ist Witness, wenn du auf Windows, Linux oder dem Handy diktierst, einen Intel-Mac hast oder vor allem Aufnahmen und Meetings in Text umwandelst: Witness macht nur Diktat an den Cursor auf Apple-Silicon-Macs.",
+  text: "Nicht das Richtige ist Witness, wenn du auf Windows, Linux oder dem Handy diktierst, einen Intel-Mac hast oder große Mengen an Aufnahmen automatisch im Stapel verarbeiten willst: Witness läuft nur auf Apple-Silicon-Macs und transkribiert Dateien einzeln.",
   sources: ["local-product"],
 };
 

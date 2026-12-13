@@ -754,6 +754,29 @@ test("serves the apex rather than redirecting it to itself", async () => {
   assert.equal(response.status, 200);
 });
 
+// http://witnessmac.com answered 200 with an http canonical, and Search Console
+// counted three pages twice (12.12.2026). Plain http on either production host
+// goes to https on the apex in one hop; local and preview hosts keep http.
+test("redirects plain http on the production hosts to https on the apex in one hop", async () => {
+  for (const origin of ["http://witnessmac.com", "http://www.witnessmac.com"]) {
+    const response = await render("/vergleich/sprecho-alternative?ref=producthunt", {}, origin);
+    assert.equal(response.status, 301, origin);
+    assert.equal(response.headers.get("location"), "https://witnessmac.com/vergleich/sprecho-alternative?ref=producthunt", origin);
+  }
+  // A header claiming http on an https request must not redirect it to itself.
+  const forwarded = await render("/en", { "x-forwarded-proto": "http" }, "https://witnessmac.com");
+  assert.equal(forwarded.status, 200);
+  assert.equal(forwarded.headers.get("location"), null);
+});
+
+test("leaves plain http alone on hosts other than production", async () => {
+  const local = await render("/en");
+  assert.equal(local.status, 200);
+  const preview = await render("/en", { host: "preview.example", "x-forwarded-proto": "http" });
+  assert.equal(preview.status, 200);
+  assert.equal(preview.headers.get("location"), null);
+});
+
 // The redirect reads the host the request arrived on and never the forwarded
 // header, which any caller may write: taking `www.` off an attacker's value
 // would hand them an open redirect. Metadata still derives from the forwarded
