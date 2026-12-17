@@ -11,10 +11,36 @@ import { localeHome, locales, pageLocales, parseLocale } from "./app/_lib/locale
  * host costs nothing; a redirect built from a header the caller writes is an
  * open redirect, and this is a redirect.
  */
+function arrivalHost(request: NextRequest) {
+  return (request.nextUrl.host || request.headers.get("host")?.split(",", 1)[0]?.trim() || "").toLowerCase();
+}
+
 function apexHost(request: NextRequest) {
-  const host = (request.nextUrl.host || request.headers.get("host")?.split(",", 1)[0]?.trim() || "").toLowerCase();
+  const host = arrivalHost(request);
   const apex = host.startsWith("www.") ? host.slice(4) : "";
   return apex.includes(".") ? apex : null;
+}
+
+/** The production domain, the only host that is ever moved from http to https. */
+const PRODUCTION_APEX = "witnessmac.com";
+
+/**
+ * True when a reader reached the production site over plain http.
+ *
+ * Found 12.12.2026: http://witnessmac.com answered 200 and, since the canonical
+ * follows the protocol that asked, declared itself canonical: Search Console
+ * listed `/`, `/en` and `/vergleich/sprecho-alternative` under "Google chose a
+ * different canonical". Only the production hosts are moved, so localhost,
+ * tests and preview hosts keep plain http, and the target host is fixed here
+ * rather than taken from the request, so no header can point it elsewhere.
+ */
+function insecureProductionRequest(request: NextRequest) {
+  const host = arrivalHost(request);
+  if (host !== PRODUCTION_APEX && host !== `www.${PRODUCTION_APEX}`) return false;
+  // The scheme of the URL itself, which on Cloudflare is the one the reader
+  // used. Never `x-forwarded-proto`: on an https request that header saying
+  // http would make this redirect to the very URL it was asked for, a loop.
+  return request.nextUrl.protocol === "http:";
 }
 
 /**
@@ -47,10 +73,19 @@ export function proxy(request: NextRequest) {
   // indexed under www and /uk under the apex, which splits the signals of a
   // domain two weeks old. www keeps its route here, because a host that stops
   // resolving cannot redirect anyone, and answers with this instead.
+  // Plain http on the production hosts goes the same way, in one hop to
+  // https on the apex, whether or not it also carried `www.`.
   const apex = apexHost(request);
-  if (apex) {
+  const insecure = insecureProductionRequest(request);
+  if (apex || insecure) {
     const target = new URL(request.nextUrl);
-    target.host = apex;
+    if (insecure) {
+      target.protocol = "https:";
+      target.host = PRODUCTION_APEX;
+      target.port = "";
+    } else if (apex) {
+      target.host = apex;
+    }
     const redirect = NextResponse.redirect(target, 301);
     redirect.headers.set("strict-transport-security", "max-age=31536000");
     return redirect;
