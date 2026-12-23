@@ -62,6 +62,8 @@ type PageFields = {
   metaTitle: string;
   description: string;
   /** Set only when this page was verified later than `comparisonUpdatedIso`. */
+  /** Substantive edit after the last source review. */
+  editedIso?: string;
   updatedIso?: string;
   updatedLabel?: string;
   directAnswer: CitedCopy;
@@ -524,16 +526,21 @@ const superwhisper: ComparisonPageData = {
 
 const sprecho: ComparisonPageData = {
   slug: "sprecho-alternative",
+  editedIso: "2026-12-20",
   path: "/vergleich/sprecho-alternative",
   eyebrow: "Sprecho-Alternative",
-  title: "Witness oder Sprecho? Lokaler Mac-Workflow gegen EU-Cloud",
+  downloadCopy: {
+    label: "Witness für Mac herunterladen",
+    note: "13 Tage kostenlos testen. Für Apple Silicon ab macOS 14.4.",
+  },
+  title: "Sprecho-Alternative für den Mac: Wo bleibt dein Diktat?",
   metaTitle: "Sprecho-Alternative: Diktat bleibt auf dem Mac | Witness",
   description:
     "Sprecho erkennt Sprache auf Servern in Deutschland oder den Niederlanden, Pro kostet €12,99 im Monat. Witness rechnet auf dem Mac, €99 einmal. 13 Tage gratis.",
   updatedIso: "2026-10-14",
   updatedLabel: "14. Oktober 2026",
   directAnswer: {
-    text: "Die kurze Antwort: Wenn in deinen Diktaten Mandantennamen, Beträge oder Fristen vorkommen, ist Witness die bessere Sprecho-Alternative. Sprecho verarbeitet Sprache in der Cloud und speichert Sprachdaten nach eigener Angabe ausschließlich in Deutschland, ohne Übertragung in die USA. Das ist ein sauber dokumentierter Weg, aber es bleibt ein Weg nach draußen: Der Satz, den du gerade gesprochen hast, liegt für die Dauer der Verarbeitung auf einem fremden Server. Bei Witness verlässt er den Mac nicht, und Stellen, auf die du achten solltest, sind markiert. Sprecho deckt dafür zusätzlich Windows, Linux, iOS und Android ab.",
+    text: "Du suchst eine Sprecho-Alternative, bei der dein Diktat auf dem Mac bleibt? Witness verarbeitet Sprache lokal. Sprecho nutzt dafür Server in Deutschland oder den Niederlanden und läuft auch auf Windows, Linux, iOS und Android. Wenn du auf dem Mac zum Beispiel „Zahlbar bis zum fünfzehnten Mai“ diktierst, kannst du nach dem Einfügen eine markierte Stelle öffnen und das Datum mit dem Originalton vergleichen.",
     sources: ["sprecho-product", "sprecho-dpa", "local-product"],
   },
   table: {
@@ -930,6 +937,7 @@ const secrecySources: ComparisonSource[] = [
 // nobody sees before it is sent. That is where this page ends up.
 const dsgvo: ComparisonPageData = {
   slug: "diktiersoftware-mac-dsgvo",
+  editedIso: "2026-12-20",
   path: "/vergleich/diktiersoftware-mac-dsgvo",
   eyebrow: "Diktiersoftware für Mac & DSGVO",
   title: "Diktiersoftware für den Mac und DSGVO: lokal oder Cloud bei sensiblen Inhalten?",
@@ -964,6 +972,7 @@ const dsgvo: ComparisonPageData = {
         },
         {
           text: "Sprecho überträgt das Audio laut AVV an Server: Die Spracherkennung läuft dort in Deutschland und/oder den Niederlanden, gespeichert wird in Deutschland. Wispr Flow beschreibt eine Cloud-SaaS mit Verarbeitung und Speicherung in den USA. Beide Wege brauchen eine andere Prüfung als eine App ohne Inhaltsupload, und bei beiden liegt der Satz, den du gerade gesprochen hast, zumindest für die Dauer der Verarbeitung auf einem fremden Server.",
+          link: { text: "Sprecho", href: "/vergleich/sprecho-alternative" },
           sources: ["sprecho-dpa", "wispr-security"],
         },
       ],
@@ -1015,7 +1024,11 @@ const dsgvo: ComparisonPageData = {
           sources: ["local-product", "wispr-security", "super-security", "sprecho-product", "voiceink-product"],
         },
         {
-          text: "Das ist kein Qualitätsbenchmark. Für medizinische, juristische, finanzielle oder andere folgenreiche Texte sollte unabhängig von der App ein menschlicher Prüfschritt festgelegt werden.",
+          text: "Du arbeitest mit bereits aufgenommenen Gesprächen? Im Vergleich mit MacWhisper findest du die Unterschiede zwischen Dateitranskription und direktem Diktat.",
+          link: { text: "Vergleich mit MacWhisper", href: "/vergleich/macwhisper-alternative" },
+        },
+        {
+          text: "Für medizinische, juristische, finanzielle oder andere folgenreiche Texte sollte unabhängig von der App ein menschlicher Prüfschritt festgelegt werden.",
           sources: ["local-product"],
         },
       ],
@@ -1577,17 +1590,18 @@ const wisprFlowAlternatives: ComparisonPageData = {
 const macDictationGuide: ComparisonPageData = {
   locale: "en",
   slug: "mac-dictation",
+  editedIso: "2026-12-20",
   path: "/en/guides/mac-dictation",
   translation: "/vergleich/mac-diktierfunktion",
   updatedIso: "2026-10-01",
   updatedLabel: "1 October 2026",
   eyebrow: "Mac dictation guide",
-  title: "How to use dictation on Mac, and when an app is better",
+  title: "How to use dictation on Mac and fix microphone problems",
   metaTitle: "How to Use Dictation on Mac | Witness",
   description:
     "Turn on Mac dictation, dictate punctuation, fix it when it stops working, and see what the built-in tool does not show you. Checked 1 October 2026.",
   directAnswer: {
-    text: "To turn on dictation, open the Apple menu, then System Settings, click Keyboard in the sidebar, switch on Dictation and click Enable. Then put the cursor where you want the text, and start with the microphone key, your Dictation keyboard shortcut, or Edit then Start Dictation. You can dictate text of any length without a timeout, and it stops on its own after 30 seconds of silence. For notes and short messages this is usually all you need. An app is worth it once figures and names in your text have to be right, because the built-in tool underlines ambiguous words but does not point you to the passages where a mistake would cost you.",
+    text: "Open Apple menu > System Settings > Keyboard and turn on Dictation. Click Enable if prompted. In a document, click where the text should appear, press the microphone key or choose Edit > Start Dictation, then speak. Press Escape to finish. If nothing appears, try the same sentence in Notes to check whether the problem is specific to one app.",
     sources: ["apple-dictate-en", "local-product"],
   },
   table: {
@@ -1607,7 +1621,7 @@ const macDictationGuide: ComparisonPageData = {
   },
   sections: [
     {
-      title: "Turning it on, once",
+      title: "How to set your dictation shortcut and language",
       paragraphs: [
         {
           text: "Dictation is part of macOS and only has to be switched on one time. Open the Apple menu, then System Settings, and click Keyboard in the sidebar. Switch on Dictation and confirm with Enable. In the same place you pick the shortcut that starts dictation, and you add any other languages you speak.",
@@ -1633,14 +1647,14 @@ const macDictationGuide: ComparisonPageData = {
       ],
     },
     {
-      title: "When dictation stops working",
+      title: "Mac dictation not working? Check the shortcut and microphone",
       paragraphs: [
         {
-          text: "Apple lists nine causes, and they cover almost every report. Dictation is not switched on in Keyboard settings. The language or region is wrong. You are using the wrong keyboard shortcut. An external microphone is not connected or not selected in Sound or Keyboard settings. The input volume is too low. The microphone is blocked by clothing or your body. You are too far away, too quiet or too loud. There is background noise or echo, where Apple suggests a headset microphone. Or there is no internet connection, which Network settings will tell you.",
+          text: "If the microphone icon never appears, try Edit > Start Dictation. If that works, check the shortcut in System Settings > Keyboard. If the icon appears but no words follow, open System Settings > Sound > Input, select the microphone you are using and watch the input level as you speak. A flat meter is a reason to check the connection and input volume.",
           sources: ["apple-trouble-en"],
         },
         {
-          text: "That last one is worth reading twice. Internet appears in Apple own troubleshooting list because some dictation features need it, which means the built-in tool is not reliably offline. Whether your voice stays on the device depends on the language, and Keyboard settings is where it says so.",
+          text: "If the meter moves but the words are wrong, check the dictation language and region. Try a short sentence in a quiet room. Some languages require an internet connection. Check the Dictation section of Keyboard settings for processing details.",
           sources: ["apple-trouble-en", "apple-dictate-en"],
         },
       ],
@@ -1850,6 +1864,7 @@ const missedWords: ComparisonPageData = {
 const bestDictationApps: ComparisonPageData = {
   locale: "en",
   slug: "best-dictation-apps-mac",
+  editedIso: "2026-12-20",
   path: "/en/compare/best-dictation-apps-mac",
   updatedIso: "2026-10-20",
   updatedLabel: "20 October 2026",
@@ -1859,8 +1874,9 @@ const bestDictationApps: ComparisonPageData = {
   description:
     "Which is the best dictation app for Mac? Nine compared on where speech goes, what you pay and what you see when recognition is unsure. Witness: €99 once.",
   directAnswer: {
-    text: "The short answer: the best dictation app for Mac depends on what your text is for. You have nine real options, and most of the local ones cost nothing. macOS has dictation built in. Superwhisper, MacWhisper, Spokenly, MacParakeet and FluidVoice run recognition on the Mac and have a free way in. VoiceInk is a one-time purchase from $25. Wispr Flow is the cloud option, with an account and $144 a year for Pro. Witness is €99 once, and it is the one to look at when the text goes into documents other people act on, because it points you to the passages that deserve a second look. If you only need to get words onto the screen privately, you do not need to pay for anything on this page.",
-    sources: ["apple-dictation-en", "super-pro", "macparakeet-product", "fluidvoice-product", "spokenly-pricing", "voiceink-product", "wispr-plans-doc", "local-product"],
+    text: "For occasional notes, start with the dictation built into macOS. For free on-device speech recognition, try a local model in Superwhisper. If you dictate quotes or deadlines, try Witness and listen back to flagged passages after insertion. If you already use Wispr Flow and want local processing, compare these Wispr Flow alternatives.",
+    link: { text: "Wispr Flow alternatives", href: "/en/compare/wispr-flow-alternatives" },
+    sources: ["apple-dictation-en", "super-pro", "local-product"],
   },
   table: {
     caption: "Nine ways to dictate on a Mac, by where speech is processed and what they cost",
@@ -1878,6 +1894,17 @@ const bestDictationApps: ComparisonPageData = {
     ],
   },
   sections: [
+    {
+      title: "How to test dictation software for Mac in five minutes",
+      paragraphs: [
+        {
+          text: "Open a blank note and say “Send the revised quote to Alex Chen by May fifteenth for fifteen hundred euros.” Repeat three times in each app with the same microphone and language. Leave the text untouched until you have all three attempts.",
+        },
+        {
+          text: "Check the name, deadline and amount separately. Count €1,500 and fifteen hundred euros as the same amount. Record how often each detail survives, how many corrections you make and whether you can replay a doubtful word. Use invented details throughout the test.",
+        },
+      ],
+    },
     {
       title: "Three questions that sort the list",
       paragraphs: [
@@ -2355,16 +2382,11 @@ export function comparisonsIn(locale: ComparisonLocale): ComparisonPageData[] {
     : englishComparisonSlugs.map((slug) => englishComparisons[slug]);
 }
 
-/**
- * The date each page last had its facts checked, which is also the last time its
- * text changed: every re-check edits the page. Google uses `lastmod` and ignores
- * `changefreq` and `priority`, so without this the sitemap told it nothing when
- * seven pages were rewritten on one day.
- */
+/** Editorial changes can postdate the last verification of vendor claims. */
 export function comparisonLastmod(): Map<string, string> {
   const out = new Map<string, string>();
   for (const entry of [...comparisonsIn("de"), ...comparisonsIn("en")]) {
-    out.set(entry.path, entry.updatedIso ?? comparisonUpdatedIso);
+    out.set(entry.path, entry.editedIso ?? entry.updatedIso ?? comparisonUpdatedIso);
   }
   return out;
 }

@@ -145,7 +145,7 @@ export async function ComparisonPage({ data }: { data: ComparisonPageData }) {
     headline: data.title,
     description: data.description,
     inLanguage: chrome.articleLanguage,
-    dateModified: updatedIso,
+    dateModified: data.editedIso ?? updatedIso,
     mainEntityOfPage: canonical,
     author: { "@type": "Organization", name: "Witness", url: origin.toString() },
     publisher: { "@type": "Organization", name: "Witness", url: origin.toString() },
