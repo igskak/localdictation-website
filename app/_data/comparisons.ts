@@ -61,9 +61,9 @@ type PageFields = {
   title: string;
   metaTitle: string;
   description: string;
-  /** Set only when this page was verified later than `comparisonUpdatedIso`. */
   /** Substantive edit after the last source review. */
   editedIso?: string;
+  /** Set only when this page was verified later than `comparisonUpdatedIso`. */
   updatedIso?: string;
   updatedLabel?: string;
   directAnswer: CitedCopy;
@@ -1864,7 +1864,7 @@ const missedWords: ComparisonPageData = {
 const bestDictationApps: ComparisonPageData = {
   locale: "en",
   slug: "best-dictation-apps-mac",
-  editedIso: "2026-12-20",
+  editedIso: "2026-12-23",
   path: "/en/compare/best-dictation-apps-mac",
   updatedIso: "2026-10-20",
   updatedLabel: "20 October 2026",
@@ -1874,9 +1874,9 @@ const bestDictationApps: ComparisonPageData = {
   description:
     "Which is the best dictation app for Mac? Nine compared on where speech goes, what you pay and what you see when recognition is unsure. Witness: €99 once.",
   directAnswer: {
-    text: "For occasional notes, start with the dictation built into macOS. For free on-device speech recognition, try a local model in Superwhisper. If you dictate quotes or deadlines, try Witness and listen back to flagged passages after insertion. If you already use Wispr Flow and want local processing, compare these Wispr Flow alternatives.",
+    text: "If other people act on what you dictate, choose Witness. It recognises speech on your Mac, puts the text at your cursor straight away and points you to the passages that deserve a second look, with the original audio behind a flagged one. It costs €99 once for two Macs, and you can try it for 13 days first. For occasional notes, the dictation built into macOS is enough. If you want to move off Wispr Flow because it processes speech in the cloud, start with these Wispr Flow alternatives.",
     link: { text: "Wispr Flow alternatives", href: "/en/compare/wispr-flow-alternatives" },
-    sources: ["apple-dictation-en", "super-pro", "local-product"],
+    sources: ["local-product", "apple-dictation-en", "wispr-security"],
   },
   table: {
     caption: "Nine ways to dictate on a Mac, by where speech is processed and what they cost",
@@ -1981,7 +1981,7 @@ const bestDictationApps: ComparisonPageData = {
     },
   ],
   verdict: {
-    text: "What we recommend: switch on the built-in dictation, try one free local app, and decide from there. If the text you dictate goes into documents where a wrong figure or name costs you, and you would rather be pointed to the passages that deserve a look than proofread everything, choose Witness: Apple Silicon with macOS 14.4 or newer, €99 once for two Macs, and a 13-day trial that is the full version with no account. Choose Wispr Flow only if you need the same app on Windows, iPhone and Android and accept that your speech is processed in the cloud. It is not for you if you need to transcribe recordings or run on Windows.",
+    text: "What we recommend: switch on the built-in dictation, try one free local app, and decide from there. If the text you dictate goes into documents where a wrong figure or name costs you, and you would rather be pointed to the passages that deserve a look than proofread everything, choose Witness: Apple Silicon with macOS 14.4 or newer, €99 once for two Macs, and a 13-day trial that is the full version with no account. Choose Wispr Flow only if you need the same app on Windows, iPhone and Android and accept that your speech is processed in the cloud. It is not for you if you need to run on Windows.",
     sources: ["apple-dictation-en", "wispr-security", "local-product"],
   },
   faqs: [
