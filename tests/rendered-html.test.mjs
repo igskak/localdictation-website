@@ -1487,3 +1487,23 @@ test("all landing locales disclose model limits, restart flow and the Notetaker 
     }
   }
 });
+
+test("links comparison topics in the article and keeps edit dates separate from fact checks", async () => {
+  const privacy = await (await render("/vergleich/diktiersoftware-mac-dsgvo")).text();
+  assert.ok(privacy.includes('<a href="/vergleich/sprecho-alternative">Sprecho</a>'));
+  assert.ok(privacy.includes('<a href="/vergleich/macwhisper-alternative">Vergleich mit MacWhisper</a>'));
+  const roundup = await (await render("/en/compare/best-dictation-apps-mac")).text();
+  assert.ok(roundup.includes('<a href="/en/compare/wispr-flow-alternatives">Wispr Flow alternatives</a>'));
+  assert.match(roundup, /20 October 2026/);
+  assert.match(roundup, /"dateModified":"2026-12-23"/);
+  assert.match(roundup, /If other people act on what you dictate, choose Witness\./);
+  const sitemap = await (await render("/sitemap.xml")).text();
+  for (const [slug, edited] of [
+    ["sprecho-alternative", "2026-12-20"],
+    ["diktiersoftware-mac-dsgvo", "2026-12-20"],
+    ["best-dictation-apps-mac", "2026-12-23"],
+    ["mac-dictation", "2026-12-20"],
+  ]) {
+    assert.ok(sitemap.includes("/" + slug + "</loc><lastmod>" + edited + "</lastmod>"), slug);
+  }
+});
